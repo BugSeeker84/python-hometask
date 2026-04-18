@@ -1,0 +1,57 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/docker-existing-docker-compose
+{
+  "name": "devcontainer",
+  "dockerComposeFile": ["./docker-compose.yaml"],
+  "service": "devcontainer",
+  "features": {
+    // https://github.com/devcontainers/features/tree/main/src/common-utils
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true,
+      "installOhMyZshConfig": true,
+      "username": "vscode",
+      "nonFreePackages": true,
+      "upgradePackages": false
+    }
+  },
+  "workspaceFolder": "/app",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // ---------------------
+        // Core Language Support
+        // ---------------------
+        // Python
+        "ms-python.python", // Core language support
+        "ms-python.vscode-pylance", // Primary language server (IntelliSense)
+        // Makefile
+        "ms-vscode.makefile-tools",
+        // -------------------------
+        // Code Quality & Formatting
+        // -------------------------
+        "esbenp.prettier-vscode", // De-facto code formatter for non-Python files
+        // ------------------------
+        // Documentation & Diagrams
+        // ------------------------
+        "yzhang.markdown-all-in-one", // All-in-one toolkit for Markdown
+        "DavidAnson.vscode-markdownlint", // Linter for Markdown files
+        "goessner.mdmath", // LaTeX maths
+        "hediet.vscode-drawio", // Edit draw.io diagrams directly in VS Code
+        "MermaidChart.vscode-mermaid-chart" // Mermaid charts/diagrams
+      ],
+      "settings": {
+        "extensions.ignoreRecommendations": true,
+        "python.defaultInterpreterPath": "/home/vscode/venv/bin/python",
+        "python.terminal.activateEnvironment": true
+
+      }
+    }
+  },
+  "updateContentCommand": "uv pip install --python /home/vscode/venv/bin/python -r requirements.txt",
+  // Run commands after the container is created.
+  "postCreateCommand": "python --version && uv --version",
+  // https://aka.ms/dev-containers-non-root.
+  "remoteUser": "vscode"
+}
